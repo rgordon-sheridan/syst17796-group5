@@ -24,7 +24,7 @@ public class Main {
         // Ask user if they want to play again
         
         //Should be as simple as this but I could be forgetting something
-        String playAgain;
+        String playAgain = "";
         do {          
 //            WarGame game = new WarGame();
 //            game.setPlayers(players);
