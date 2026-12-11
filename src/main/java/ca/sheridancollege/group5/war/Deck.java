@@ -14,6 +14,7 @@ public class Deck extends GroupOfCards {
 
     private Deck() {
         super(52);
+
         for (PlayingCard.Suit suit : PlayingCard.Suit.values()) {
             for (PlayingCard.Rank rank : PlayingCard.Rank.values()) {
                 addCardToDeck(new PlayingCard(suit, rank));
