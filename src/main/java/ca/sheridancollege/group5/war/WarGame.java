@@ -21,6 +21,27 @@ public class WarGame extends Game {
         //initial setup
             // deal deck out to player's hands
 
+            // create player hands
+            Hand playerHand1 = new Hand();
+            Hand playerHand2 = new Hand();
+
+            // for loop which runs 52 times (number of cards in the deck) and assigns a hand the top card
+            for (int i = 0; i < 52; i++) {
+                PlayingCard card = (PlayingCard) deck.getCards().remove(0); // gets first card in the deck's index, removes it, and adds it to the hand
+
+                // if i is even, add to playerHand1, if i is odd, add to playerHand2
+                if (i % 2 == 0) {
+                    playerHand1.addCardToHand(card);
+                } else {
+                    playerHand2.addCardToHand(card);
+                }
+
+            }
+
+            // check the size of both hands (will comment out later)
+            System.out.println(playerHand1.getCards().size()); 
+            System.out.println(playerHand2.getCards().size()); 
+
         // Start game loop
         this.gameRunning = true;
         while (gameRunning) {
