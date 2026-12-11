@@ -3,6 +3,7 @@ package ca.sheridancollege.group5.war.view;
 import ca.sheridancollege.group5.war.PlayingCard;
 import ca.sheridancollege.group5.war.Card;
 import ca.sheridancollege.group5.war.GroupOfCards;
+import ca.sheridancollege.group5.war.Player;
 
 public class Display {
 
@@ -31,5 +32,9 @@ public class Display {
         }
 
         System.out.println(card.getRank() + suitSymbol);
+    }
+
+    public static void displayWinner(Player player) {
+        System.out.println("Winner: " + player.getName());
     }
 }
