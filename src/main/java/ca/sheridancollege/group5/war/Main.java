@@ -23,7 +23,7 @@ public class Main {
 
         // Ask user if they want to play again
         
-        //Should be as simple as this but I could be forgetting something
+        //Should be as simple as this but I could be misunderstanding something
         String playAgain = "";
         do {          
 //            WarGame game = new WarGame();
