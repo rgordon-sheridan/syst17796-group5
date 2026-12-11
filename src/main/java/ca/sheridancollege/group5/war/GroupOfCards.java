@@ -18,11 +18,12 @@ import java.util.Collections;
 public class GroupOfCards {
 
     //The group of cards, stored in an ArrayList
-    private ArrayList<Card> cards;
+    protected ArrayList<Card> cards;
     private int size;//the size of the grouping
 
     public GroupOfCards(int size) {
         this.size = size;
+        this.cards = new ArrayList<Card>();
     }
 
     /**
@@ -50,6 +51,12 @@ public class GroupOfCards {
      */
     public void setSize(int size) {
         this.size = size;
+    }
+
+    public void displayCards() {
+        for (Card card : this.cards) {
+            System.out.println(card);
+        }
     }
 
 }//end class
