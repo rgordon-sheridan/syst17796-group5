@@ -14,7 +14,7 @@ package ca.sheridancollege.group5.war;
 public abstract class Player {
 
     private String name; //the unique name for this player
-
+    private GroupOfCards hand;
     /**
      * A constructor that allows you to set the player's unique ID
      *
@@ -39,6 +39,15 @@ public abstract class Player {
     public void setName(String name) {
         this.name = name;
     }
+    
+    public GroupOfCards getHand() {
+        return hand;
+    }
+    
+    public void setHand(GroupOfCards hand) {
+        this.hand=hand;
+    }
+   
 
     /**
      * The method to be overridden when you subclass the Player class with your specific type of Player and filled in

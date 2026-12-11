@@ -9,12 +9,11 @@ public class Main {
     public static void main(String[] args) {
 
         // Create players
-        Player player = new Player(Input.getUserInput("Enter your name: "));
-        Player computerPlayer = new Player("Computer");
+        HumanPlayer player = new HumanPlayer(Input.getUserInput("Enter your name: "));
+        ComputerPlayer computerPlayer = new ComputerPlayer();
         ArrayList<Player> players = new ArrayList<>();
         players.add(player);
         players.add(computerPlayer);
-
         // Ask user if they want to start game or exit
 
         // Create and setup game
