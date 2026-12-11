@@ -1,5 +1,6 @@
 package ca.sheridancollege.group5.war;
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 
 import ca.sheridancollege.group5.war.view.Display;
 import ca.sheridancollege.group5.war.view.Input;
@@ -21,5 +22,14 @@ public class Main {
         game.setPlayers(players);
 
         // Ask user if they want to play again
+        
+        //Should be as simple as this but I could be forgetting something
+        String playAgain;
+        do {          
+//            WarGame game = new WarGame();
+//            game.setPlayers(players);
+            Input.getUserInput("Do you want to play again (yes/no)" + playAgain);
+        } while (playAgain.equals("yes"));
+        
     }
 }
