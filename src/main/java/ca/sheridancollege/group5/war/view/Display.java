@@ -14,6 +14,7 @@ public class Display {
     }
 
     public static void displayPlayingCard(PlayingCard card) {
+        String suitRank = "";
         String suitSymbol = "";
 
         switch (card.getSuit()) {
@@ -31,7 +32,25 @@ public class Display {
                 break;
         }
 
-        System.out.println(card.getRank() + suitSymbol);
+        switch (card.getRank()) {
+            case JACK:
+                suitRank = "J";
+                break;
+            case QUEEN:
+                suitRank = "Q";
+                break;
+            case KING:
+                suitRank = "K";
+                break;
+            case ACE:
+                suitRank = "A";
+                break;
+            default:
+                // Transform value of card from int to String
+                suitRank = String.valueOf(card.getRank().getValue());
+        }
+
+        System.out.println(suitRank + suitSymbol);
     }
 
     public static void displayWinner(Player player) {
