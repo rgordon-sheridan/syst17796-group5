@@ -98,7 +98,7 @@ public class WarGame extends Game {
             }
 
             // check if either player's hand is empty, if so declare other player as winner of the game
-               if (playerHand1.getCards().isEmpty()) {
+            if (playerHand1.getCards().isEmpty()) {
                 this.winner = getPlayers().get(1); // player 2 wins if player 1's deck is empty
                 getPlayers().get(1).recordWin();
                 getPlayers().get(0).recordLoss();
