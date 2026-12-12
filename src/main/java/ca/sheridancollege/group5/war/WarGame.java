@@ -1,14 +1,16 @@
 package ca.sheridancollege.group5.war;
 
+import java.util.ArrayList;
+
 import ca.sheridancollege.group5.war.view.Display;
 import ca.sheridancollege.group5.war.view.Input;
-import java.util.ArrayList;
 
 public class WarGame extends Game {
 
     private GroupOfCards deck;
     private Player winner;
     private boolean gameRunning = false;
+    private ArrayList<PlayingCard> pile = new ArrayList<>(); // shared pile of cards that are in play during a war, will be added to the winner's hand at the end of the war
 
     public WarGame() {
         super("War");
@@ -67,8 +69,9 @@ public class WarGame extends Game {
                     System.out.println("Player 1 wins code goes here");
 
                     // add all cards that are currently in play to winner's hand
-                    playerHand1.addCardToHand(playerCard);
-                    playerHand1.addCardToHand(computerCard);
+                    pile.add(playerCard);
+                    pile.add(computerCard);
+                    awardPile(playerHand1);
                     System.out.println(playerHand1.getCards().size());
                     System.out.println(playerHand2.getCards().size());
 
@@ -77,8 +80,9 @@ public class WarGame extends Game {
                     System.out.println("Computer wins code goes here");
 
                     // add all cards that are currently in play to winner's hand
-                    playerHand2.addCardToHand(playerCard);
-                    playerHand2.addCardToHand(computerCard);
+                    pile.add(playerCard);
+                    pile.add(computerCard);
+                    awardPile(playerHand2);
                     System.out.println(playerHand1.getCards().size());
                     System.out.println(playerHand2.getCards().size());
 
@@ -94,18 +98,33 @@ public class WarGame extends Game {
             }
 
             // check if either player's hand is empty, if so declare other player as winner of the game
-            if (playerHand1.getCards().isEmpty()) {
+               if (playerHand1.getCards().isEmpty()) {
                 this.winner = getPlayers().get(1); // player 2 wins if player 1's deck is empty
+                getPlayers().get(1).recordWin();
+                getPlayers().get(0).recordLoss();
             } else if (playerHand2.getCards().isEmpty()) {
                 this.winner = getPlayers().get(0); // player 1 wins if player 2's deck is empty
+                getPlayers().get(0).recordWin();
+                getPlayers().get(1).recordLoss();
             }
 
             // Stop game loop from running again if a winner has been assigned
             if (this.winner != null) {
                 gameRunning = false;
+                Display.displayRecord(getPlayers().get(0));
+                Display.displayRecord(getPlayers().get(1));
             }
+        }      
+    } 
+
+    private void awardPile(Hand winnerHand) {
+        for (PlayingCard card : pile) {
+            winnerHand.addCardToHand(card);
         }
+        pile.clear();
     }
+
+
     //Method to handle war outcome, orginally made it a method so it can be called from within itself in case of 2 wars
     //This currently violates DRY, since it is repeating code from above. Will fix it tomorrow.
     public void handleWar(Hand playerHand1, Hand playerHand2, PlayingCard playerCard, PlayingCard computerCard) {

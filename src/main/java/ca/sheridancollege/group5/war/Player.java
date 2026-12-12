@@ -17,6 +17,8 @@ public abstract class Player {
 
     private String name; //the unique name for this player
     private GroupOfCards hand;
+    private int wins;     
+    private int losses;   
 
     /**
      * A constructor that allows you to set the player's unique ID
@@ -75,6 +77,22 @@ public abstract class Player {
      */
     public void collectCards(List<PlayingCard> wonCards) {
         hand.getCards().addAll(wonCards);
+    }
+
+     public int getWins() {
+        return wins;
+    }
+
+    public int getLosses() {
+        return losses;
+    }
+
+    public void recordWin() {
+        wins++;
+    }
+
+    public void recordLoss() {
+        losses++;
     }
 
     /**

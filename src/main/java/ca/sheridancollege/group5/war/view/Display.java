@@ -1,9 +1,9 @@
 package ca.sheridancollege.group5.war.view;
 
-import ca.sheridancollege.group5.war.PlayingCard;
 import ca.sheridancollege.group5.war.Card;
 import ca.sheridancollege.group5.war.GroupOfCards;
 import ca.sheridancollege.group5.war.Player;
+import ca.sheridancollege.group5.war.PlayingCard;
 
 public class Display {
 
@@ -55,5 +55,10 @@ public class Display {
 
     public static void displayWinner(Player player) {
         System.out.println("Winner: " + player.getName());
+    }
+
+    public static void displayRecord(Player player) {
+        System.out.println(player.getName() + " - Wins: " + player.getWins()
+                + ", Losses: " + player.getLosses());
     }
 }
