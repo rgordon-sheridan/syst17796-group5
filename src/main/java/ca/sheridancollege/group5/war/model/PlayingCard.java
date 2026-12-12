@@ -43,19 +43,19 @@ public class PlayingCard extends Card {
         switch (this.getSuit()) {
             case CLUBS:
                 // suitSymbol = "♣";
-                suitSymbol = "\u2663";
+                suitSymbol = "Clubs";
                 break;
             case DIAMONDS:
                 // suitSymbol = "♦";
-                suitSymbol = "\u2666";
+                suitSymbol = "Diamonds";
                 break;
             case HEARTS:
                 // suitSymbol = "♥";
-                suitSymbol = "\u2665";
+                suitSymbol = "Hearts";
                 break;
             case SPADES:
                 // suitSymbol = "♠";
-                suitSymbol = "\u2660";
+                suitSymbol = "Spades";
                 break;
         }
 
@@ -77,7 +77,7 @@ public class PlayingCard extends Card {
                 suitRank = String.valueOf(this.getRank().getValue());
         }
 
-        return (suitRank + suitSymbol);
+        return (suitRank + " of " + suitSymbol);
     }
     
 }
