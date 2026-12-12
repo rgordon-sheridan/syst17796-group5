@@ -18,8 +18,14 @@ public class Hand extends GroupOfCards {
         this.cards.add(card);
     }
     
-    public int filpTopCard() {
-       return this.cards.get(0).getRank().getValue();
+    public PlayingCard flipTopCard() {
+        // returns null if hand is empty
+        if (cards.isEmpty()) {
+            return null;
+        }
+
+        // returns the top card and removes it from the hand
+        return (PlayingCard) cards.remove(0);
     }
     
 }
