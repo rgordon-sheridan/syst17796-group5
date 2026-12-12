@@ -27,8 +27,16 @@ public class WarGame extends Game {
         // Make winner null incase this is not the first time play() is being called
         this.winner = null;
 
-        Player player1 = this.getPlayers().get(0);
-        Player player2 = this.getPlayers().get(1);
+        Player player1;
+        Player player2;
+
+        try {
+            player1 = this.getPlayers().get(0);
+            player2 = this.getPlayers().get(1);
+        } catch (IndexOutOfBoundsException e) {
+            System.out.println("Players not found.");
+            return;
+        }
 
         // create player hands
         Hand playerHand1 = new Hand();
@@ -82,19 +90,11 @@ public class WarGame extends Game {
 
                     System.out.println(String.format("%s wins!", player1.getName()));   
                     awardPile(playerHand1);
-                    for (Player p : this.getPlayers()) {
-                        Display.displayHandSize(p);
-                    }
-
                 }
                 else if (computerCard.getRank().getValue() > playerCard.getRank().getValue()) {
 
                     System.out.println(String.format("%s wins!", player2.getName())); 
                     awardPile(playerHand2);
-                    for (Player p : this.getPlayers()) {
-                        Display.displayHandSize(p);
-                    }
-
                 }
                 else {
                     System.out.println("Go to war!");
@@ -102,10 +102,15 @@ public class WarGame extends Game {
 
                 }
 
-            }
-            else {
+                // Display hand size of all players at the end of each loop
+                for (Player p : this.getPlayers()) {
+                    Display.displayHandSize(p);
+                }
+            } else {
                 //End game
+                System.out.println("Game ended");
                 this.gameRunning = false;
+                return;
             }
 
             // check if either player's hand is empty, if so declare other player as winner of the game
@@ -167,10 +172,6 @@ public class WarGame extends Game {
             else {
                 handleWar(playerHand1, playerHand2);
             }
-
-            //These should probably be commented out for the final product
-            System.out.println(playerHand1.getCards().size());
-            System.out.println(playerHand2.getCards().size());
         }
         else {
             System.out.println("A player had no cards");

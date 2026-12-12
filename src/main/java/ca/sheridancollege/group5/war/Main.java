@@ -16,26 +16,22 @@ public class Main {
         ArrayList<Player> players = new ArrayList<>();
         players.add(player);
         players.add(computerPlayer);
+        boolean playAgain;
 
-        // Ask user if they want to start game or exit
-
-        // Create and setup game
-        WarGame game = new WarGame();
-        game.setPlayers(players);
-        game.play();
-
-        // Ask user if they want to play again
-        
-        //This loop can work to start another however buildDeck has to be slighty altered, there is a explaination there.
-        
-        String playAgain;
+        // Run main game loop
         do {
-            game = new WarGame();
+            WarGame game = new WarGame();
             game.setPlayers(players);
             game.play();
 
-            playAgain = Input.getUserInput("Do you want to play again (yes/no)");
-            players.clear();
-        } while (playAgain.equalsIgnoreCase("yes"));
+            // Prompt user to play again
+            if (Input.getUserInput("Do you want to play again (yes/no): ").equalsIgnoreCase("yes")) {
+                playAgain = true;
+            } else {
+                playAgain = false;
+            }
+        } while (playAgain);
+
+        Input.closeScanner();
     }
 }
