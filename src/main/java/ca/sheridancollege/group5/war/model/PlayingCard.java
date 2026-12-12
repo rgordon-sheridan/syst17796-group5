@@ -1,4 +1,4 @@
-package ca.sheridancollege.group5.war;
+package ca.sheridancollege.group5.war.model;
 
 public class PlayingCard extends Card {
 

@@ -1,4 +1,4 @@
-package ca.sheridancollege.group5.war;
+package ca.sheridancollege.group5.war.model;
 
 /**
  * A deck of playing cards.
@@ -8,12 +8,12 @@ package ca.sheridancollege.group5.war;
  */
 public class Deck extends GroupOfCards {
 
-    public final int DECK_SIZE = 52;
+    public static final int DECK_SIZE = 52;
 
     private static Deck instance;
 
     private Deck() {
-        super(52);
+        super(DECK_SIZE);
 
         for (PlayingCard.Suit suit : PlayingCard.Suit.values()) {
             for (PlayingCard.Rank rank : PlayingCard.Rank.values()) {

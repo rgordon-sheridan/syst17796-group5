@@ -1,9 +1,9 @@
 package ca.sheridancollege.group5.war.view;
 
-import ca.sheridancollege.group5.war.Card;
-import ca.sheridancollege.group5.war.GroupOfCards;
-import ca.sheridancollege.group5.war.Player;
-import ca.sheridancollege.group5.war.PlayingCard;
+import ca.sheridancollege.group5.war.model.Card;
+import ca.sheridancollege.group5.war.model.GroupOfCards;
+import ca.sheridancollege.group5.war.model.PlayingCard;
+import ca.sheridancollege.group5.war.player.Player;
 
 public class Display {
 

@@ -3,9 +3,12 @@
  * Students can modify and extend to implement their game.
  * Add your name as an author and the date!
  */
-package ca.sheridancollege.group5.war;
+package ca.sheridancollege.group5.war.player;
 
 import java.util.List;
+
+import ca.sheridancollege.group5.war.model.Hand;
+import ca.sheridancollege.group5.war.model.PlayingCard;
 
 /**
  * A class that models each Player in the game. Players have an identifier, which should be unique.
@@ -16,7 +19,7 @@ import java.util.List;
 public abstract class Player {
 
     private String name; //the unique name for this player
-    private GroupOfCards hand;
+    private Hand hand;
     private int wins;     
     private int losses;   
 
@@ -27,7 +30,6 @@ public abstract class Player {
      */
     public Player(String name) {
         this.name = name;
-        this.hand = new GroupOfCards(52);
     }
 
     /**
@@ -46,11 +48,11 @@ public abstract class Player {
         this.name = name;
     }
 
-    public GroupOfCards getHand() {
+    public Hand getHand() {
         return hand;
     }
 
-    public void setHand(GroupOfCards hand) {
+    public void setHand(Hand hand) {
         this.hand = hand;
     }
 

@@ -1,4 +1,4 @@
-package ca.sheridancollege.group5.war;
+package ca.sheridancollege.group5.war.model;
 
 /**
  * A hand of playing cards.
@@ -6,12 +6,13 @@ package ca.sheridancollege.group5.war;
  * Both hands recieve 26 cards.
  * 
  * @author Rylan Baker
+ * @auther Ryan Gordon
  */
 public class Hand extends GroupOfCards {
-    public final int HAND_SIZE = 26;
+    public static final int HAND_SIZE = Deck.DECK_SIZE / 2;
 
     public Hand() {
-        super(26);
+        super(HAND_SIZE);
     }
 
     public void addCardToHand(PlayingCard card) {

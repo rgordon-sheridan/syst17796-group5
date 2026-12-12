@@ -1,7 +1,12 @@
-package ca.sheridancollege.group5.war;
+package ca.sheridancollege.group5.war.game;
 
 import java.util.ArrayList;
 
+import ca.sheridancollege.group5.war.model.Deck;
+import ca.sheridancollege.group5.war.model.GroupOfCards;
+import ca.sheridancollege.group5.war.model.Hand;
+import ca.sheridancollege.group5.war.model.PlayingCard;
+import ca.sheridancollege.group5.war.player.Player;
 import ca.sheridancollege.group5.war.view.Display;
 import ca.sheridancollege.group5.war.view.Input;
 
@@ -28,8 +33,8 @@ public class WarGame extends Game {
         Hand playerHand1 = new Hand();
         Hand playerHand2 = new Hand();
 
-        // for loop which runs 52 times (number of cards in the deck) and assigns a hand the top card
-        for (int i = 0; i < 52; i++) {
+        // for loop which runs as many times are there are cards in the deck and assigns a hand the top card
+        for (int i = 0; i < Deck.DECK_SIZE; i++) {
             PlayingCard card = (PlayingCard) deck.getCards().remove(0); // gets first card in the deck's index, removes it, and adds it to the hand
 
             // if i is even, add to playerHand1, if i is odd, add to playerHand2
