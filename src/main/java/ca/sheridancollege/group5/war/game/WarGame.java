@@ -30,15 +30,13 @@ public class WarGame extends Game {
         Player player1 = this.getPlayers().get(0);
         Player player2 = this.getPlayers().get(1);
 
-        //initial setup
-        // deal deck out to player's hands
         // create player hands
         Hand playerHand1 = new Hand();
         Hand playerHand2 = new Hand();
 
-        // for loop which runs as many times are there are cards in the deck and assigns a hand the top card
+        // for loop which runs 52 times (number of cards in the deck) and assigns a hand the top card
         for (int i = 0; i < Deck.DECK_SIZE; i++) {
-            PlayingCard card = (PlayingCard) deck.getCards().remove(0); // gets first card in the deck's index, removes it, and adds it to the hand
+            PlayingCard card = (PlayingCard) deck.getCards().get(i); // gets first card in the deck's index, removes it, and adds it to the hand
 
             // if i is even, add to playerHand1, if i is odd, add to playerHand2
             if (i % 2 == 0) {
@@ -47,6 +45,9 @@ public class WarGame extends Game {
             else {
                 playerHand2.addCardToHand(card);
             }
+            //Added this so the deck is random when replaying
+            deck.shuffle();
+
         }
 
         player1.setHand(playerHand1);
@@ -126,11 +127,15 @@ public class WarGame extends Game {
                 Display.displayRecord(player2);
             }
         }
+
     }
 
     private void awardPile(Hand winnerHand) {
-        for (PlayingCard card : pile) {
-            winnerHand.addCardToHand(card);
+        if (winnerHand != null) {
+            for (PlayingCard card : pile) {
+                winnerHand.addCardToHand(card);
+//                System.out.println("pile size is " + pile.size());
+            }
         }
         pile.clear();
     }
@@ -138,7 +143,9 @@ public class WarGame extends Game {
     //Method to handle war outcome, orginally made it a method so it can be called from within itself in case of 2 wars
     //Still violates dry but about to fix it
     public void handleWar(Hand playerHand1, Hand playerHand2) {
-        playerHand1.getCards().clear();
+        //This was used to test war
+//      playerHand1.getCards().clear();
+
         pile.add(playerHand1.flipTopCard());
         pile.add(playerHand2.flipTopCard());
         pile.add(playerHand1.flipTopCard());
@@ -167,6 +174,7 @@ public class WarGame extends Game {
         }
         else {
             System.out.println("A player had no cards");
+            awardPile(null);
         }
     }
 
