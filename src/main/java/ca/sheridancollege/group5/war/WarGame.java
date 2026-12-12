@@ -56,6 +56,10 @@ public class WarGame extends Game {
                 PlayingCard playerCard = playerHand1.flipTopCard();
                 PlayingCard computerCard = playerHand2.flipTopCard();
 
+                //add all cards currently in play to pile
+                pile.add(playerCard);
+                pile.add(computerCard);
+
                 // Display flipped cards
                 System.out.println("Player flipped:");
                 System.out.println(playerCard);
@@ -67,10 +71,7 @@ public class WarGame extends Game {
                 if (playerCard.getRank().getValue() > computerCard.getRank().getValue()) {
 
                     System.out.println("Player 1 wins code goes here");
-
-                    // add all cards that are currently in play to winner's hand
-                    pile.add(playerCard);
-                    pile.add(computerCard);
+//         
                     awardPile(playerHand1);
                     System.out.println(playerHand1.getCards().size());
                     System.out.println(playerHand2.getCards().size());
@@ -79,16 +80,13 @@ public class WarGame extends Game {
 
                     System.out.println("Computer wins code goes here");
 
-                    // add all cards that are currently in play to winner's hand
-                    pile.add(playerCard);
-                    pile.add(computerCard);
                     awardPile(playerHand2);
                     System.out.println(playerHand1.getCards().size());
                     System.out.println(playerHand2.getCards().size());
 
                 } else {
                     System.out.println("Go to war!");
-                    handleWar(playerHand1, playerHand2, playerCard, computerCard);
+                    handleWar(playerHand1, playerHand2);
 
                 }
 
@@ -114,8 +112,8 @@ public class WarGame extends Game {
                 Display.displayRecord(getPlayers().get(0));
                 Display.displayRecord(getPlayers().get(1));
             }
-        }      
-    } 
+        }
+    }
 
     private void awardPile(Hand winnerHand) {
         for (PlayingCard card : pile) {
@@ -124,50 +122,30 @@ public class WarGame extends Game {
         pile.clear();
     }
 
-
     //Method to handle war outcome, orginally made it a method so it can be called from within itself in case of 2 wars
-    //This currently violates DRY, since it is repeating code from above. Will fix it tomorrow.
-    public void handleWar(Hand playerHand1, Hand playerHand2, PlayingCard playerCard, PlayingCard computerCard) {
-        //List to hold all 6 cards, 3 from computer, 3 from player
-        ArrayList<PlayingCard> warCards = new ArrayList<>();
-        warCards.add(computerCard);
-        warCards.add(playerCard);
-        warCards.add(playerHand1.flipTopCard());
-        warCards.add(playerHand2.flipTopCard());
-        warCards.add(playerHand1.flipTopCard());
-        warCards.add(playerHand2.flipTopCard());
-        //For reference index 0,2,4 are cards from the player's hand
-        //For reference index 1,3,5 are cards from the computer's hand
-        if (warCards.get(2).getRank().getValue() > warCards.get(3).getRank().getValue()) {
-            for (int i=0; i<warCards.size(); i++){
-                
-                playerHand1.addCardToHand(warCards.get(i));
-            }
+    //Still violates dry but about to fix it
+    public void handleWar(Hand playerHand1, Hand playerHand2) {
+        
+        pile.add(playerHand1.flipTopCard());
+        pile.add(playerHand2.flipTopCard());
+        pile.add(playerHand1.flipTopCard());
+        pile.add(playerHand2.flipTopCard());
+        //For reference index 0,2,4... are cards from the player's hand
+        //For reference index 1,3,5... are cards from the computer's hand
+        //This will skip the face down card than select the face up card
+        PlayingCard playerCard = pile.get(pile.size()-2);
+        PlayingCard computerCard = pile.get(pile.size()-1);
+        
+        if (playerCard.getRank().getValue() > computerCard.getRank().getValue()) {
+            awardPile(playerHand1);
             System.out.println("Player won the war");
-        } 
-        else if (warCards.get(3).getRank().getValue() > warCards.get(2).getRank().getValue()) {
-            for (int i=0; i<warCards.size(); i++){
-                
-                playerHand2.addCardToHand(warCards.get(i));
-            }
+        } else if (computerCard.getRank().getValue() > playerCard.getRank().getValue()) {
+            awardPile(playerHand2);
             System.out.println("Computer won the war");
-        } 
-        else {
-            if (warCards.get(4).getRank().getValue() > warCards.get(5).getRank().getValue()) {
-                for (int i=0; i<warCards.size(); i++){
-                playerHand1.addCardToHand(warCards.get(i));
-            }
-            System.out.println("Player won the war");
-            } 
-            else if (warCards.get(5).getRank().getValue() > warCards.get(4).getRank().getValue()) {
-                for (int i=0; i<warCards.size(); i++){
-                playerHand2.addCardToHand(warCards.get(i));
-            }
-            System.out.println("Computer won the war");
-            } else {
-                handleWar(playerHand1, playerHand2, playerCard, computerCard);
-            }
+        } else {
+            handleWar(playerHand1, playerHand2);
         }
+
         //These should probably be commented out for the final product
         System.out.println(playerHand1.getCards().size());
         System.out.println(playerHand2.getCards().size());
