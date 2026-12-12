@@ -35,7 +35,8 @@ public class WarGame extends Game {
             // if i is even, add to playerHand1, if i is odd, add to playerHand2
             if (i % 2 == 0) {
                 playerHand1.addCardToHand(card);
-            } else {
+            }
+            else {
                 playerHand2.addCardToHand(card);
             }
 
@@ -76,7 +77,8 @@ public class WarGame extends Game {
                     System.out.println(playerHand1.getCards().size());
                     System.out.println(playerHand2.getCards().size());
 
-                } else if (computerCard.getRank().getValue() > playerCard.getRank().getValue()) {
+                }
+                else if (computerCard.getRank().getValue() > playerCard.getRank().getValue()) {
 
                     System.out.println("Computer wins code goes here");
 
@@ -84,13 +86,15 @@ public class WarGame extends Game {
                     System.out.println(playerHand1.getCards().size());
                     System.out.println(playerHand2.getCards().size());
 
-                } else {
+                }
+                else {
                     System.out.println("Go to war!");
                     handleWar(playerHand1, playerHand2);
 
                 }
 
-            } else {
+            }
+            else {
                 //End game
                 this.gameRunning = false;
             }
@@ -100,7 +104,8 @@ public class WarGame extends Game {
                 this.winner = getPlayers().get(1); // player 2 wins if player 1's deck is empty
                 getPlayers().get(1).recordWin();
                 getPlayers().get(0).recordLoss();
-            } else if (playerHand2.getCards().isEmpty()) {
+            }
+            else if (playerHand2.getCards().isEmpty()) {
                 this.winner = getPlayers().get(0); // player 1 wins if player 2's deck is empty
                 getPlayers().get(0).recordWin();
                 getPlayers().get(1).recordLoss();
@@ -125,7 +130,7 @@ public class WarGame extends Game {
     //Method to handle war outcome, orginally made it a method so it can be called from within itself in case of 2 wars
     //Still violates dry but about to fix it
     public void handleWar(Hand playerHand1, Hand playerHand2) {
-        
+        playerHand1.getCards().clear();
         pile.add(playerHand1.flipTopCard());
         pile.add(playerHand2.flipTopCard());
         pile.add(playerHand1.flipTopCard());
@@ -133,22 +138,28 @@ public class WarGame extends Game {
         //For reference index 0,2,4... are cards from the player's hand
         //For reference index 1,3,5... are cards from the computer's hand
         //This will skip the face down card than select the face up card
-        PlayingCard playerCard = pile.get(pile.size()-2);
-        PlayingCard computerCard = pile.get(pile.size()-1);
-        
-        if (playerCard.getRank().getValue() > computerCard.getRank().getValue()) {
-            awardPile(playerHand1);
-            System.out.println("Player won the war");
-        } else if (computerCard.getRank().getValue() > playerCard.getRank().getValue()) {
-            awardPile(playerHand2);
-            System.out.println("Computer won the war");
-        } else {
-            handleWar(playerHand1, playerHand2);
-        }
+        PlayingCard playerCard = pile.get(pile.size() - 2);
+        PlayingCard computerCard = pile.get(pile.size() - 1);
+        if (!playerHand1.getCards().isEmpty() && !playerHand2.getCards().isEmpty()) {
+            if (playerCard.getRank().getValue() > computerCard.getRank().getValue()) {
+                awardPile(playerHand1);
+                System.out.println("Player won the war");
+            }
+            else if (computerCard.getRank().getValue() > playerCard.getRank().getValue()) {
+                awardPile(playerHand2);
+                System.out.println("Computer won the war");
+            }
+            else {
+                handleWar(playerHand1, playerHand2);
+            }
 
-        //These should probably be commented out for the final product
-        System.out.println(playerHand1.getCards().size());
-        System.out.println(playerHand2.getCards().size());
+            //These should probably be commented out for the final product
+            System.out.println(playerHand1.getCards().size());
+            System.out.println(playerHand2.getCards().size());
+        }
+        else {
+            System.out.println("A player had no cards");
+        }
     }
 
     @Override
