@@ -5,6 +5,8 @@
  */
 package ca.sheridancollege.group5.war;
 
+import java.util.List;
+
 /**
  * A class that models each Player in the game. Players have an identifier, which should be unique.
  *
@@ -15,6 +17,7 @@ public abstract class Player {
 
     private String name; //the unique name for this player
     private GroupOfCards hand;
+
     /**
      * A constructor that allows you to set the player's unique ID
      *
@@ -22,6 +25,7 @@ public abstract class Player {
      */
     public Player(String name) {
         this.name = name;
+        this.hand = new GroupOfCards(52);
     }
 
     /**
@@ -39,20 +43,43 @@ public abstract class Player {
     public void setName(String name) {
         this.name = name;
     }
-    
+
     public GroupOfCards getHand() {
         return hand;
     }
-    
+
     public void setHand(GroupOfCards hand) {
-        this.hand=hand;
+        this.hand = hand;
     }
-   
+
+    public boolean hasCards() {
+        return !hand.getCards().isEmpty();
+    }
+
+    public int getCardCount() {
+        return hand.getCards().size();
+    }
 
     /**
-     * The method to be overridden when you subclass the Player class with your specific type of Player and filled in
-     * with logic to play your game.
+     * Removes and returns the top card of the hand, or null if the hand is empty.
      */
-    public abstract void play();
+    PlayingCard playTopCard() {
+        if (!hasCards()) {
+            return null;
+        }
+        return (PlayingCard) hand.getCards().remove(0);
+    }
+
+    /**
+     * Adds won cards to the bottom of the hand.
+     */
+    public void collectCards(List<PlayingCard> wonCards) {
+        hand.getCards().addAll(wonCards);
+    }
+
+    /**
+     * Plays the next card from this player's hand.
+     */
+    public abstract PlayingCard play();
 
 }
