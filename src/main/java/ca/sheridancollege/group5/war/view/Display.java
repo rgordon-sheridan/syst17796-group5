@@ -53,6 +53,10 @@ public class Display {
         System.out.println(suitRank + suitSymbol);
     }
 
+    public static void displayHandSize(Player player) {
+        System.out.println(player.getName() + " hand size: " + player.getCardCount());
+    }
+
     public static void displayWinner(Player player) {
         System.out.println("Winner: " + player.getName());
     }

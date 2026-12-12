@@ -29,9 +29,55 @@ public class PlayingCard extends Card {
         return this.rank;
     }
 
+    // @Override
+    // public String toString() {
+    //     return String.format("%s of %s", this.rank, this.suit);
+        
+    // }
+
     @Override
     public String toString() {
-        return String.format("%s of %s", this.rank, this.suit);
+        String suitRank = "";
+        String suitSymbol = "";
+
+        switch (this.getSuit()) {
+            case CLUBS:
+                // suitSymbol = "♣";
+                suitSymbol = "\u2663";
+                break;
+            case DIAMONDS:
+                // suitSymbol = "♦";
+                suitSymbol = "\u2666";
+                break;
+            case HEARTS:
+                // suitSymbol = "♥";
+                suitSymbol = "\u2665";
+                break;
+            case SPADES:
+                // suitSymbol = "♠";
+                suitSymbol = "\u2660";
+                break;
+        }
+
+        switch (this.getRank()) {
+            case JACK:
+                suitRank = "J";
+                break;
+            case QUEEN:
+                suitRank = "Q";
+                break;
+            case KING:
+                suitRank = "K";
+                break;
+            case ACE:
+                suitRank = "A";
+                break;
+            default:
+                // Transform value of card from int to String
+                suitRank = String.valueOf(this.getRank().getValue());
+        }
+
+        return (suitRank + suitSymbol);
     }
     
 }

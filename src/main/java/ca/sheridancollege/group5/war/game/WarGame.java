@@ -27,6 +27,9 @@ public class WarGame extends Game {
         // Make winner null incase this is not the first time play() is being called
         this.winner = null;
 
+        Player player1 = this.getPlayers().get(0);
+        Player player2 = this.getPlayers().get(1);
+
         //initial setup
         // deal deck out to player's hands
         // create player hands
@@ -44,19 +47,22 @@ public class WarGame extends Game {
             else {
                 playerHand2.addCardToHand(card);
             }
-
         }
 
+        player1.setHand(playerHand1);
+        player2.setHand(playerHand2);
+
         // check the size of both hands (will comment out later)
-        System.out.println(playerHand1.getCards().size());
-        System.out.println(playerHand2.getCards().size());
+        for (Player p : this.getPlayers()) {
+            Display.displayHandSize(p);
+        }
 
         // Start game loop
         this.gameRunning = true;
         while (gameRunning) {
 
             // ask if player wants to flip next card or exit game
-            if (Input.getUserInput("Would you like to flip your card or exit (exit/flip): ").equalsIgnoreCase("flip")) {
+            if (Input.getUserInput("\nWould you like to flip your card or exit (exit/flip): ").equalsIgnoreCase("flip")) {
 
                 // Flip top cards
                 PlayingCard playerCard = playerHand1.flipTopCard();
@@ -67,29 +73,26 @@ public class WarGame extends Game {
                 pile.add(computerCard);
 
                 // Display flipped cards
-                System.out.println("Player flipped:");
-                System.out.println(playerCard);
-
-                System.out.println("Computer has");
-                System.out.println(computerCard);
+                System.out.print(String.format("%s flipped: %s    ", player1.getName(), playerCard));
+                System.out.println(String.format("%s flipped: %s\n", player2.getName(), computerCard));
 
                 // determine which card won or if we need to start a "war"
                 if (playerCard.getRank().getValue() > computerCard.getRank().getValue()) {
 
-                    System.out.println("Player 1 wins code goes here");
-//         
+                    System.out.println(String.format("%s wins!", player1.getName()));   
                     awardPile(playerHand1);
-                    System.out.println(playerHand1.getCards().size());
-                    System.out.println(playerHand2.getCards().size());
+                    for (Player p : this.getPlayers()) {
+                        Display.displayHandSize(p);
+                    }
 
                 }
                 else if (computerCard.getRank().getValue() > playerCard.getRank().getValue()) {
 
-                    System.out.println("Computer wins code goes here");
-
+                    System.out.println(String.format("%s wins!", player2.getName())); 
                     awardPile(playerHand2);
-                    System.out.println(playerHand1.getCards().size());
-                    System.out.println(playerHand2.getCards().size());
+                    for (Player p : this.getPlayers()) {
+                        Display.displayHandSize(p);
+                    }
 
                 }
                 else {
@@ -106,21 +109,21 @@ public class WarGame extends Game {
 
             // check if either player's hand is empty, if so declare other player as winner of the game
             if (playerHand1.getCards().isEmpty()) {
-                this.winner = getPlayers().get(1); // player 2 wins if player 1's deck is empty
-                getPlayers().get(1).recordWin();
-                getPlayers().get(0).recordLoss();
+                this.winner = player2; // player 2 wins if player 1's deck is empty
+                player2.recordWin();
+                player1.recordLoss();
             }
             else if (playerHand2.getCards().isEmpty()) {
-                this.winner = getPlayers().get(0); // player 1 wins if player 2's deck is empty
-                getPlayers().get(0).recordWin();
-                getPlayers().get(1).recordLoss();
+                this.winner = player1; // player 1 wins if player 2's deck is empty
+                player1.recordWin();
+                player2.recordLoss();
             }
 
             // Stop game loop from running again if a winner has been assigned
             if (this.winner != null) {
                 gameRunning = false;
-                Display.displayRecord(getPlayers().get(0));
-                Display.displayRecord(getPlayers().get(1));
+                Display.displayRecord(player1);
+                Display.displayRecord(player2);
             }
         }
     }
