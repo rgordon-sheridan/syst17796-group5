@@ -13,7 +13,10 @@ package ca.sheridancollege.group5.war;
  */
 public abstract class Card {
     //default modifier for child classes
-
+    
+    //Added this to get the filpTopCard method in Hand to work,
+    //However could also remove this and change the arrayList in GroupOfCards to be playingCards instead of Cards
+    public abstract PlayingCard.Rank getRank();
     /**
      * Students should implement this method for their specific children classes
      *

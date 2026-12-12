@@ -18,4 +18,8 @@ public class Hand extends GroupOfCards {
         this.cards.add(card);
     }
     
+    public int filpTopCard() {
+       return this.cards.get(0).getRank().getValue();
+    }
+    
 }

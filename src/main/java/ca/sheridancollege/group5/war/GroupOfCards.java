@@ -52,11 +52,18 @@ public class GroupOfCards {
     public void setSize(int size) {
         this.size = size;
     }
+    
+    //Quickly added this for now to 
 
     public void displayCards() {
         for (Card card : this.cards) {
             System.out.println(card);
         }
+    }
+    
+    //Added this for now just to display the first card, might be better way
+    public void displayCard(int i){
+        System.out.println(this.cards.get(0));
     }
 
 }//end class

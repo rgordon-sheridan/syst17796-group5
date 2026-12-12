@@ -53,7 +53,7 @@ public class WarGame extends Game {
                playerHand1.displayCard(0);
                System.out.println("Computer has ");
                playerHand2.displayCard(0);
-               //Proper Filp Card Code 
+               //Insert Proper Filp Card Code
             }
             else {
                //End game

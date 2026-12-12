@@ -29,6 +29,7 @@ public class Deck extends GroupOfCards {
      * @return The singleton instance
      */
     public static Deck buildDeck() {
+        //Comment the if statement out but not the instance and the for loop in main works
         if (instance == null) {
             instance = new Deck();
         }
