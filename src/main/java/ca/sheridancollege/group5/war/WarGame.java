@@ -43,35 +43,67 @@ public class WarGame extends Game {
             System.out.println(playerHand1.getCards().size()); 
             System.out.println(playerHand2.getCards().size()); 
 
+
+            
         // Start game loop
         this.gameRunning = true;
         while (gameRunning) {
-            // ask if player wants tot flip next card or exit game 
-            if (Input.getUserInput("Would you like to filp your card or exit (exit/filp): ").equalsIgnoreCase("filp")) {
-               //Right now it will just keep comparing the first 2 cards over again
-               //displayCard was just used here to ensure the correct player won
-               playerHand1.displayCard(0);
-               System.out.println("Computer has ");
-               playerHand2.displayCard(0);
-               //Insert Proper Filp Card Code
+
+            // ask if player wants to flip next card or exit game
+            if (Input.getUserInput("Would you like to flip your card or exit (exit/flip): ").equalsIgnoreCase("flip")) {
+
+                // Flip top cards
+                PlayingCard playerCard = playerHand1.flipTopCard();
+                PlayingCard computerCard = playerHand2.flipTopCard();
+
+                // Display flipped cards
+                System.out.println("Player flipped:");
+                System.out.println(playerCard);
+
+                System.out.println("Computer has");
+                System.out.println(computerCard);
+
+                // determine which card won or if we need to start a "war"
+                if (playerCard.getRank().getValue() > computerCard.getRank().getValue()) {
+
+                    System.out.println("Player 1 wins code goes here");
+
+                    // add all cards that are currently in play to winner's hand
+                    playerHand1.addCardToHand(playerCard);
+                    playerHand1.addCardToHand(computerCard);
+
+                }
+                else if (computerCard.getRank().getValue() > playerCard.getRank().getValue()) {
+
+                    System.out.println("Computer wins code goes here");
+
+                    // add all cards that are currently in play to winner's hand
+                    playerHand2.addCardToHand(playerCard);
+                    playerHand2.addCardToHand(computerCard);
+
+                }
+                else {
+
+                    System.out.println("Go to war!");
+
+                    // add war logic here
+
+                }
+
             }
             else {
-               //End game
-               this.gameRunning = false;
+                //End game
+                this.gameRunning = false;
             }
-            // determine which card won or if we need to start a "war"
-            if (playerHand1.filpTopCard() > playerHand2.filpTopCard()){
-                System.out.println("Player 1 wins code goes here");
-            }
-            else if (playerHand2.filpTopCard() > playerHand1.filpTopCard()){
-                System.out.println("Computer wins code goes here");
-            }
-            else {
-                System.out.println("Go to war code goes here");
-            }
-            // add all cards that are currently in play to winner's hand
 
             // check if either player's hand is empty, if so declare other player as winner of the game
+            if (playerHand1.getCards().isEmpty()) {
+                this.winner = getPlayers().get(1); // player 2 wins if player 1's deck is empty
+            }
+            else if (playerHand2.getCards().isEmpty()) {
+                this.winner = getPlayers().get(0); // player 1 wins if player 2's deck is empty
+            }
+
             // Stop game loop from running again if a winner has been assigned
             if (this.winner != null) {
                 gameRunning = false;
