@@ -15,7 +15,7 @@ public class HumanPlayer extends Player {
     }
     
     @Override
-    public void play() {
-        
-    }
+public PlayingCard play() {
+    return playTopCard();
+}
 }
