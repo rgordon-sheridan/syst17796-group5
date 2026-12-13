@@ -1,5 +1,11 @@
 package ca.sheridancollege.group5.war.model;
 
+/**
+ * A class to be used as the base Card class for the project. Must be general enough to be instantiated for any Card
+ * 
+ *
+ * @author Ryan Gordon
+ */
 public class PlayingCard extends Card {
 
     public enum Suit { CLUBS, DIAMONDS, HEARTS, SPADES }
@@ -21,20 +27,23 @@ public class PlayingCard extends Card {
         this.rank = rank;
     }
 
+    /**
+     * @return the suit.
+     */
     public Suit getSuit() {
         return this.suit;
     }
 
+    /**
+     * @return the rank.
+     */
     public Rank getRank() {
         return this.rank;
     }
 
-    // @Override
-    // public String toString() {
-    //     return String.format("%s of %s", this.rank, this.suit);
-        
-    // }
-
+    /**
+     * @return String representation of the suit and rank of a card.
+     */    
     @Override
     public String toString() {
         String suitRank = "";
