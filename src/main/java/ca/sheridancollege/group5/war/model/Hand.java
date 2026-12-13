@@ -6,7 +6,7 @@ package ca.sheridancollege.group5.war.model;
  * Both hands recieve 26 cards.
  * 
  * @author Rylan Baker
- * @auther Ryan Gordon
+ * @author Ryan Gordon
  */
 public class Hand extends GroupOfCards {
     public static final int HAND_SIZE = Deck.DECK_SIZE / 2;
