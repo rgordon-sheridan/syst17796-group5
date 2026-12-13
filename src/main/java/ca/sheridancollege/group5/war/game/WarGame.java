@@ -119,6 +119,7 @@ public class WarGame extends Game {
 
     // for loop which runs 52 times (number of cards in the deck) and assigns a hand the top card
     private void splitDeck(Deck deck, Hand hand1, Hand hand2) {
+        deck.shuffle();
         for (int i = 0; i < Deck.DECK_SIZE; i++) {
             PlayingCard card = (PlayingCard) deck.getCards().get(i); // gets first card in the deck's index, removes it, and adds it to the hand
 
@@ -130,8 +131,6 @@ public class WarGame extends Game {
                 hand2.addCardToHand(card);
             }
 
-            //Added this so the deck is random when replaying
-            deck.shuffle();
         }
     }
 
