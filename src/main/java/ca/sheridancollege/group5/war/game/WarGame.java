@@ -3,16 +3,20 @@ package ca.sheridancollege.group5.war.game;
 import java.util.ArrayList;
 
 import ca.sheridancollege.group5.war.model.Deck;
-import ca.sheridancollege.group5.war.model.GroupOfCards;
 import ca.sheridancollege.group5.war.model.Hand;
 import ca.sheridancollege.group5.war.model.PlayingCard;
 import ca.sheridancollege.group5.war.player.Player;
 import ca.sheridancollege.group5.war.view.Display;
 import ca.sheridancollege.group5.war.view.Input;
 
+/**
+ * Handles the main game loop of the game War
+ * 
+ * @author Ryan Gordon
+ */
 public class WarGame extends Game {
 
-    private GroupOfCards deck;
+    private Deck deck;
     private Player winner;
     private boolean gameRunning = false;
     private ArrayList<PlayingCard> pile = new ArrayList<>(); // shared pile of cards that are in play during a war, will be added to the winner's hand at the end of the war
@@ -38,38 +42,18 @@ public class WarGame extends Game {
             return;
         }
 
-        // create player hands
+        // deal out deck to players
         Hand playerHand1 = new Hand();
         Hand playerHand2 = new Hand();
-
-        // for loop which runs 52 times (number of cards in the deck) and assigns a hand the top card
-        for (int i = 0; i < Deck.DECK_SIZE; i++) {
-            PlayingCard card = (PlayingCard) deck.getCards().get(i); // gets first card in the deck's index, removes it, and adds it to the hand
-
-            // if i is even, add to playerHand1, if i is odd, add to playerHand2
-            if (i % 2 == 0) {
-                playerHand1.addCardToHand(card);
-            }
-            else {
-                playerHand2.addCardToHand(card);
-            }
-            //Added this so the deck is random when replaying
-            deck.shuffle();
-
-        }
-
+        this.splitDeck(this.deck, playerHand1, playerHand2);
         player1.setHand(playerHand1);
         player2.setHand(playerHand2);
 
-        // check the size of both hands (will comment out later)
-        for (Player p : this.getPlayers()) {
-            Display.displayHandSize(p);
-        }
+        displayPlayerHandSizes();
 
         // Start game loop
         this.gameRunning = true;
         while (gameRunning) {
-
             // ask if player wants to flip next card or exit game
             if (Input.getUserInput("\nWould you like to flip your card or exit (exit/flip): ").equalsIgnoreCase("flip")) {
 
@@ -103,9 +87,7 @@ public class WarGame extends Game {
                 }
 
                 // Display hand size of all players at the end of each loop
-                for (Player p : this.getPlayers()) {
-                    Display.displayHandSize(p);
-                }
+                displayPlayerHandSizes();
             } else {
                 //End game
                 System.out.println("Game ended");
@@ -133,6 +115,30 @@ public class WarGame extends Game {
             }
         }
 
+    }
+
+    // for loop which runs 52 times (number of cards in the deck) and assigns a hand the top card
+    private void splitDeck(Deck deck, Hand hand1, Hand hand2) {
+        for (int i = 0; i < Deck.DECK_SIZE; i++) {
+            PlayingCard card = (PlayingCard) deck.getCards().get(i); // gets first card in the deck's index, removes it, and adds it to the hand
+
+            // if i is even, add to playerHand1, if i is odd, add to playerHand2
+            if (i % 2 == 0) {
+                hand1.addCardToHand(card);
+            }
+            else {
+                hand2.addCardToHand(card);
+            }
+
+            //Added this so the deck is random when replaying
+            deck.shuffle();
+        }
+    }
+
+    private void displayPlayerHandSizes() {
+        for (Player p : this.getPlayers()) {
+            Display.displayHandSize(p);
+        }
     }
 
     private void awardPile(Hand winnerHand) {
