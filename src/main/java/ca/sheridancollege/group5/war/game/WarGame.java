@@ -56,7 +56,7 @@ public class WarGame extends Game {
         this.gameRunning = true;
         while (gameRunning) {
             // ask if player wants to flip next card or exit game
-            if (true) {
+            if (!Input.getUserInput("\nPress 'Enter' to continue, type 'exit' to end game: ").equalsIgnoreCase("exit")) {
 
                 // Flip top cards
                 PlayingCard playerCard = playerHand1.flipTopCard();
