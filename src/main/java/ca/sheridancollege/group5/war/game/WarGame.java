@@ -1,6 +1,7 @@
 package ca.sheridancollege.group5.war.game;
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 import ca.sheridancollege.group5.war.model.Deck;
 import ca.sheridancollege.group5.war.model.Hand;
@@ -142,6 +143,7 @@ public class WarGame extends Game {
 
     private void awardPile(Hand winnerHand) {
         if (winnerHand != null) {
+            Collections.shuffle(pile); // shuffle the pile before awarding it to the winner
             for (PlayingCard card : pile) {
                 winnerHand.addCardToHand(card);
 //                System.out.println("pile size is " + pile.size());
