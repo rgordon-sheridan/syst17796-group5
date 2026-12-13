@@ -129,9 +129,6 @@ public class WarGame extends Game {
             else {
                 hand2.addCardToHand(card);
             }
-
-            //Added this so the deck is random when replaying
-            deck.shuffle();
         }
     }
 
