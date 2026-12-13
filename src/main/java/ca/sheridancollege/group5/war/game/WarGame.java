@@ -56,7 +56,7 @@ public class WarGame extends Game {
         this.gameRunning = true;
         while (gameRunning) {
             // ask if player wants to flip next card or exit game
-            if (!Input.getUserInput("\nPress 'Enter' to continue, type 'exit' to end game: ").equalsIgnoreCase("exit")) {
+            if (true) {
 
                 // Flip top cards
                 PlayingCard playerCard = playerHand1.flipTopCard();
@@ -153,10 +153,8 @@ public class WarGame extends Game {
     }
 
     //Method to handle war outcome, orginally made it a method so it can be called from within itself in case of 2 wars
-    //Still violates dry but about to fix it
     public void handleWar(Hand playerHand1, Hand playerHand2) {
         //This was used to test war
-//      playerHand1.getCards().clear();
 
         pile.add(playerHand1.flipTopCard());
         pile.add(playerHand2.flipTopCard());
